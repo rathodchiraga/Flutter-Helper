@@ -1,18 +1,27 @@
-ANDROID & IOS APP LIVE:
+# Android App Live Checklist (Google Play)
 
-1.	App Title (Max 30 character)
-2.	Short description (Max 80 character)
-3.	Full description (Max 4000 character)
-4.	Category
-5.	Email - Support Email
-6.	This application is PAID or FREE? If Paid How much ?
-7.	Countries List where application should be available to download.
-8.	Website (Use Google Sites)
-9.	Privacy URL
-10.	Do you have rights to use App Logo and Artwork (image and logo) used inside the app?
-11.	Screen Shot Of App.
+## Store Listing
+- [ ] App title (max 30 characters)
+- [ ] Short description (max 80 characters)
+- [ ] Full description (max 4000 characters)
+- [ ] Category
+- [ ] Support email
+- [ ] Website (Google Sites)
+- [ ] Privacy Policy URL
 
-Google Policy (Nov 2023)
-•	Add to Close testing.
-•	20 different email for different mobile phone. 
-•	14 day consecutive day install in phone. (After last 20 email add then count)
+## Graphics
+- [ ] App icon (512×512)
+- [ ] Feature graphic (1024×500)
+- [ ] App screenshots (at least 2)
+- [ ] Rights to use the logo, images and artwork: Yes / No
+
+## Price & Countries
+- [ ] Free or Paid (if paid, price: ______)
+- [ ] Countries where the app will be available
+
+## Closed Testing (new personal accounts)
+- [ ] Add the app to Closed testing
+- [ ] Add at least 12 tester emails (15 or more is safer)
+- [ ] Each tester opts in from the link and installs the app
+- [ ] Testers stay opted in for 14 days in a row
+- [ ] Apply for production access
