@@ -1,69 +1,92 @@
 # Useful Commands for Flutter & CMD
 
-## Command Line (CMD) Commands
+A quick reference for daily Flutter development. Replace names such as `my_app` and `package_name` with your own.
+
+## Contents
+
+- [Command Line (CMD)](#command-line-cmd)
+- [Setup & Create](#setup--create)
+- [Run](#run)
+- [Check & Fix](#check--fix)
+- [Packages](#packages)
+- [Code Generation](#code-generation)
+- [Build](#build)
+
+## Command Line (CMD)
+
 | Command | Description |
-|---------|-------------|
-| `cd..` | Remove last path |
-| `cd path` | Add path |
-| `mkdir folder_name` | Make a new folder |
-| `mkdir folder_name1 folder_name2 folder_name3` | Make multiple folders |
-| `code .` | Open VS Code |
+|---|---|
+| `cd folder_path` | Go into a folder |
+| `cd ..` | Go up to the parent folder |
+| `dir` | List files and folders |
+| `mkdir folder_name` | Create a folder |
+| `mkdir folder1 folder2 folder3` | Create multiple folders |
+| `mkdir assets\images` | Create the images folder |
+| `mkdir assets\fonts` | Create the fonts folder |
+| `code .` | Open the current folder in VS Code |
 
----
+> CMD uses `\` in folder paths. On macOS or Linux, use `mkdir -p assets/images`.
 
-## Flutter Commands
+Remember to list your assets and fonts in `pubspec.yaml`.
 
-### Create & Analyze
+## Setup & Create
+
 | Command | Description |
-|---------|-------------|
-| `flutter create my_app` | Create a new Flutter app |
-| `flutter analyze` | Analyze project for errors |
+|---|---|
+| `flutter doctor` | Check your Flutter setup |
+| `flutter --version` | Show the Flutter and Dart versions |
+| `flutter create my_app` | Create a new app |
+
+## Run
+
+| Command | Description |
+|---|---|
+| `flutter devices` | List connected devices |
+| `flutter run` | Run the app |
+| `flutter run -d chrome` | Run in Chrome |
+| `flutter run --profile` | Check performance (use a physical device) |
+
+## Check & Fix
+
+| Command | Description |
+|---|---|
+| `flutter analyze` | Find errors and warnings |
 | `flutter test` | Run tests |
-| `flutter clean` | Clean build cache |
-
-### Fix Issues
-| Command | Description |
-|---------|-------------|
 | `dart fix --dry-run` | Preview proposed fixes |
-| `dart fix --apply` | Apply proposed fixes |
+| `dart fix --apply` | Apply fixes (changes your code, so commit first) |
 
-### Package Management
+## Packages
+
 | Command | Description |
-|---------|-------------|
+|---|---|
 | `flutter pub get` | Fetch dependencies |
-| `flutter pub outdated` | Check outdated dependencies |
-| `flutter pub upgrade` | Upgrade dependencies |
+| `flutter pub outdated` | Check for newer versions |
+| `flutter pub upgrade` | Upgrade within the allowed versions |
+| `flutter pub add package_name` | Add a package |
+| `flutter pub add dev:package_name` | Add a dev dependency |
+| `flutter pub remove package_name` | Remove a package from `pubspec.yaml` |
 
-### Running & Building for Web
+## Code Generation
+
+For JSON serialization:
+
+```bash
+flutter pub add json_annotation dev:build_runner dev:json_serializable
+```
+
 | Command | Description |
-|---------|-------------|
-| `flutter run -d chrome` | Run in Chrome (default renderer) |
-| `flutter build web --release` | Build web app in release mode (default renderer) |
-| `flutter build web --web-renderer canvaskit --release` | Build web app with CanvasKit renderer |
-| `flutter run -d chrome --web-renderer html --profile` | Run in profile mode using HTML renderer |
+|---|---|
+| `dart run build_runner build` | Generate code once |
+| `dart run build_runner watch` | Regenerate when files change |
 
-### Package Installation & Removal
+> These commands can overwrite or remove generated files such as `*.g.dart`. Do not edit those files by hand, and commit your work first.
+
+## Build
+
 | Command | Description |
-|---------|-------------|
-| `flutter pub add [package_name]` | Add a package |
-| `flutter pub remove [package_name]` | Remove a package |
-| `flutter pub add --dev [package_name]` | Add a dev dependency |
-| `flutter pub add --dev hive_generator` | Add Hive Generator as a dev dependency |
-| `flutter pub add --dev json_serializable` | Add JSON Generator as a dev dependency |
-
-### Build Runner
-| Command | Description |
-|---------|-------------|
-| `flutter packages pub run build_runner build` | Run build runner |
-| `flutter pub run build_runner build --delete-conflicting-outputs` | Run build runner and delete conflicting outputs |
-
-### Directory Creation Using CMD
-| Command | Description |
-|---------|-------------|
-| `mkdir assets/images` | Create an images folder in assets |
-| `mkdir assets/fonts` | Create a fonts folder in assets |
-
----
-
-This structured format ensures readability and easy reference for developers working with Flutter and command-line tools.
-
+|---|---|
+| `flutter build apk --release` | Android APK for direct install |
+| `flutter build appbundle --release` | Android App Bundle for Google Play |
+| `flutter build ipa --release` | iOS build for the App Store (needs a Mac) |
+| `flutter build web --release` | Web app (CanvasKit renderer) |
+| `flutter build web --wasm` | Web app compiled to WebAssembly |
